@@ -1,0 +1,127 @@
+/*
+  indigo electric case study page
+  Built from the 1280px-wide desktop mockup ("Frame 34").
+  Every element keeps its mockup position: --x, --y, --w and --h are design px,
+  and --u scales them down when the window is narrower than 1280px, so phones
+  show the same layout, scaled down (matching the flor . page). On wider
+  screens the colour bands and full-bleed photos run edge to edge while the
+  1280px layout stays centred.
+*/
+
+:root {
+  /* 1 design px: scales down below 1280px wide, holds at 1280 above it */
+  --u: calc(min(100cqw, 1280px) / 1280);
+  /* side space that centers the 1280px layout on wider screens */
+  --off: calc((100cqw - min(100cqw, 1280px)) / 2);
+  --black: #000;
+  --light: #f5f5f5;
+  --white: #fff;
+  --muted: #8a8a8a;
+  --font: "Karla", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font);
+  font-weight: 400;
+  line-height: normal;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; background: #222; color: transparent; }
+
+a { color: inherit; text-decoration: none; }
+
+h1, h2, p, dl, dd, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+
+.page {
+  position: relative;
+  container-type: inline-size;
+  width: 100%;
+}
+
+.abs {
+  position: absolute;
+  left: calc(var(--off) + var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+}
+.abs[style*="--w"] { width: calc(var(--w) * var(--u)); }
+img.abs { height: calc(var(--h) * var(--u)); object-fit: cover; }
+.center { text-align: center; }
+.right { text-align: right; }
+
+section, header { position: relative; }
+section[style*="--h"] { height: calc(var(--h) * var(--u)); }
+
+.dark { background: var(--black); color: var(--white); }
+.light { background: var(--light); color: var(--black); }
+
+/* Full-bleed photographs */
+img.full { width: 100%; height: auto; }
+
+/* Header */
+.site-header {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: calc(184 * var(--u));
+  z-index: 2;
+}
+.brand { display: flex; align-items: center; gap: calc(10 * var(--u)); }
+.brand-name {
+  font-size: calc(16 * var(--u));
+  text-decoration: underline;
+  text-decoration-thickness: max(1px, calc(1 * var(--u)));
+  text-underline-offset: calc(4 * var(--u));
+}
+/* Same arrow-in-a-circle link icon as the portfolio landing page */
+.link-icon {
+  display: grid;
+  place-items: center;
+  width: calc(30 * var(--u));
+  height: calc(30 * var(--u));
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--black);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.link-icon svg { width: 50%; height: 50%; }
+.brand:hover .link-icon,
+.brand:focus-visible .link-icon { background: #fff; transform: translate(1px, -1px); }
+
+/* Hero */
+.hero { height: calc(636 * var(--u)); }
+.eyebrow { font-size: calc(16 * var(--u)); }
+.wordmark {
+  font-size: calc(68 * var(--u));
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.credits { width: calc(600 * var(--u)); }
+.credits > div { position: absolute; left: calc(var(--cx) * var(--u)); top: 0; white-space: nowrap; }
+.credits dt { font-size: calc(12 * var(--u)); font-weight: 500; color: var(--muted); }
+.credits dd { font-size: calc(13 * var(--u)); line-height: 1.25; }
+.credits a:hover { text-decoration: underline; }
+
+/* Copy */
+.section-title { font-size: calc(55 * var(--u)); font-weight: 400; line-height: 1.15; letter-spacing: 0.01em; }
+.body-copy { margin-top: calc(64 * var(--u)); font-size: calc(20 * var(--u)); line-height: 1.2; }
+.right .body-copy { margin-top: calc(76 * var(--u)); }
+
+.socials { text-align: right; font-size: calc(19 * var(--u)); line-height: 1.2; }
+.socials a { text-decoration: underline; text-underline-offset: calc(3 * var(--u)); }
+.socials .inactive { color: var(--muted); }
+.light .socials .inactive, .light .socials .note { color: #707070; }
+.socials .note { margin-top: calc(12 * var(--u)); font-size: calc(15 * var(--u)); line-height: 1.3; color: var(--muted); }
+
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
